@@ -909,22 +909,8 @@ function getAvailableNameItems() {
   const absentSet = getNameSet(absentNames);
 
   return repeatedNameItems.filter(name =>
-    normalizeName(name) !== "victoria" &&
     !completedSet.has(normalizeName(name)) &&
     !absentSet.has(normalizeName(name))
-  );
-}
-
-function getDisplayNameItems() {
-  const completedSet = getNameSet(completedNames);
-  const absentSet = getNameSet(absentNames);
-
-  return repeatedNameItems.filter(name =>
-    normalizeName(name) === "victoria" ||
-    (
-      !completedSet.has(normalizeName(name)) &&
-      !absentSet.has(normalizeName(name))
-    )
   );
 }
 
@@ -1050,7 +1036,6 @@ nameWheelControl = createWheel({
   resultId: "nameResult",
   items: repeatedNameItems,
   getItems: getAvailableNameItems,
-  getDisplayItems: getDisplayNameItems,
   onWinner: addCompletedName,
   emptyWheelText: "Ingen navn igjen",
   emptyMessage: "Ingen navn er tilgjengelige",
