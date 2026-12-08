@@ -22,7 +22,7 @@ body {
 
 .page {
   min-height: 100vh;
-  padding: 24px;
+  padding: 12px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -30,14 +30,14 @@ body {
 }
 
 h1 {
-  margin: 0 0 18px;
-  font-size: 34px;
+  margin: 0 0 14px;
+  font-size: clamp(20px, 3vw, 28px);
   text-align: center;
 }
 
 .wheels-row {
   display: flex;
-  gap: 42px;
+  gap: 24px;
   justify-content: center;
   align-items: flex-start;
   flex-wrap: wrap;
@@ -48,19 +48,51 @@ h1 {
   width: 100%;
   display: flex;
   justify-content: center;
-  margin-top: 24px;
+  margin-top: 12px;
 }
 
 .random-card {
   width: 520px;
-  max-width: 90vw;
+  max-width: 100%;
   background: rgba(15, 23, 42, 0.62);
   border: 1px solid rgba(255,255,255,0.15);
   border-radius: 22px;
-  padding: 20px 22px 22px;
+  padding: 10px 14px;
   box-sizing: border-box;
   text-align: center;
   box-shadow: 0 12px 26px rgba(0,0,0,0.22);
+}
+
+.both-controls {
+  display: flex;
+  justify-content: center;
+}
+
+.random-title {
+  font-size: 17px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.random-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.random-controls input {
+  width: 48px;
+  padding: 6px;
+  border-radius: 999px;
+  border: none;
+  text-align: center;
+  font: inherit;
+}
+
+.random-controls button {
+  margin-top: 0;
 }
 
 .wheel-section {
@@ -70,8 +102,8 @@ h1 {
 }
 
 .main-wheel {
-  width: 520px;
-  max-width: 90vw;
+  width: clamp(200px, calc(100vh - 350px), 340px);
+  max-width: calc((100% - 24px) / 2);
 }
 
 .small-wheels {
@@ -104,21 +136,21 @@ canvas.wheel {
 
 .pointer {
   position: absolute;
-  top: -12px;
+  top: -8px;
   left: 50%;
   transform: translateX(-50%);
   width: 0;
   height: 0;
-  border-left: 16px solid transparent;
-  border-right: 16px solid transparent;
-  border-top: 30px solid #f8fafc;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 21px solid #f8fafc;
   z-index: 4;
   filter: drop-shadow(0 0 8px rgba(255,255,255,0.45));
 }
 
 button {
-  margin-top: 18px;
-  padding: 12px 28px;
+  margin-top: 8px;
+  padding: 8px 16px;
   border-radius: 999px;
   border: none;
   font-size: 17px;
@@ -151,16 +183,16 @@ button:disabled {
 }
 
 .message {
-  margin-top: 12px;
-  font-size: 22px;
+  margin-top: 4px;
+  font-size: 16px;
   font-weight: 800;
-  min-height: 28px;
+  min-height: 20px;
 }
 
 .result {
-  font-size: 26px;
+  font-size: 21px;
   font-weight: 800;
-  min-height: 32px;
+  min-height: 25px;
   color: #facc15;
   text-shadow:
     0 0 10px rgba(250,204,21,0.55),
@@ -285,15 +317,28 @@ button:disabled {
 }
 
 @media (max-width: 980px) {
-  .wheels-row {
-    flex-direction: column;
-    align-items: center;
-    gap: 28px;
-  }
-
   .side-panel {
     width: min(520px, 94vw);
     grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 540px) {
+  .wheels-row {
+    gap: 12px;
+  }
+
+  .main-wheel {
+    max-width: calc((100% - 12px) / 2);
+  }
+
+  .main-wheel button {
+    padding-inline: 10px;
+    font-size: 15px;
+  }
+
+  .main-wheel .result {
+    font-size: 18px;
+    overflow-wrap: anywhere;
   }
 }
 </style>
@@ -337,30 +382,29 @@ button:disabled {
     </div>
   </div>
 
-  <div style="width:100%; display:flex; justify-content:center; margin-top:18px;">
-    <button id="bothBtn" style="font-size:19px; padding:14px 34px;">Snurr navn + tema samtidig</button>
+  <div class="both-controls">
+    <button id="bothBtn">Snurr navn + tema samtidig</button>
   </div>
 
   <div class="middle-row">
     <div class="wheel-section random-card">
 
-      <div style="font-size:22px; font-weight:bold; margin-bottom:18px;">
+      <div class="random-title">
         Tilfeldig tall
       </div>
 
-      <div style="display:flex; justify-content:center; align-items:center; gap:10px; margin-bottom:18px;">
+      <div class="random-controls">
 
         <input id="minNumber" type="number" min="1" max="25" value="1"
-          style="width:70px; padding:10px; border-radius:999px; border:none; text-align:center; font-size:18px;">
+          aria-label="Fra og med">
 
         <span>til</span>
 
         <input id="maxNumber" type="number" min="1" max="25" value="25"
-          style="width:70px; padding:10px; border-radius:999px; border:none; text-align:center; font-size:18px;">
+          aria-label="Til og med">
 
+        <button id="randomNumberBtn">Velg tall</button>
       </div>
-
-      <button id="randomNumberBtn">Velg tall</button>
 
       <div class="message" id="randomNumberMessage"></div>
       <div class="result" id="randomNumberResult"></div>
